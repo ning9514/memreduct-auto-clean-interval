@@ -8,6 +8,84 @@
 
 #include "resource.h"
 
+// Compatibility with the public routine API: pass an explicit section when available.
+#define _r_config_getboolean(...) _r_config_getboolean_ex (__VA_ARGS__)
+#define _r_config_getlong(...) _r_config_getlong_ex (__VA_ARGS__)
+#define _r_config_getlong64(...) _r_config_getlong64_ex (__VA_ARGS__)
+#define _r_config_getulong(...) _r_config_getulong_ex (__VA_ARGS__)
+#define _r_config_getfont(...) _r_config_getfont_ex (__VA_ARGS__)
+#define _r_config_setboolean(...) _r_config_setboolean_ex (__VA_ARGS__)
+#define _r_config_setlong(...) _r_config_setlong_ex (__VA_ARGS__)
+#define _r_config_setlong64(...) _r_config_setlong64_ex (__VA_ARGS__)
+#define _r_config_setulong(...) _r_config_setulong_ex (__VA_ARGS__)
+#define _r_config_setfont(...) _r_config_setfont_ex (__VA_ARGS__)
+
+// Minimal Mount Manager ABI needed when building against the public routine API.
+#define MOUNTMGR_DEVICE_NAME L"\\Device\\MountPointManager"
+#define MOUNTMGRCONTROLTYPE 0x0000006D
+#define IOCTL_MOUNTMGR_QUERY_POINTS CTL_CODE (MOUNTMGRCONTROLTYPE, 2, METHOD_BUFFERED, FILE_ANY_ACCESS)
+static BOOLEAN _app_isvolumename (PUNICODE_STRING name)
+{
+	return ((name->Length == 96) || ((name->Length == 98) && (name->Buffer[48] == L'\\'))) &&
+			(wcsncmp (name->Buffer, L"\\??\\Volume{", 11) == 0) &&
+		(name->Buffer[47] == L'}');
+}
+
+#define MOUNTMGR_IS_VOLUME_NAME(s) _app_isvolumename (s)
+
+typedef struct _MOUNTMGR_MOUNT_POINT
+{
+	ULONG SymbolicLinkNameOffset;
+	USHORT SymbolicLinkNameLength;
+	USHORT Reserved1;
+	ULONG UniqueIdOffset;
+	USHORT UniqueIdLength;
+	USHORT Reserved2;
+	ULONG DeviceNameOffset;
+	USHORT DeviceNameLength;
+	USHORT Reserved3;
+} MOUNTMGR_MOUNT_POINT, *PMOUNTMGR_MOUNT_POINT;
+
+typedef struct _MOUNTMGR_MOUNT_POINTS
+{
+	ULONG Size;
+	ULONG NumberOfMountPoints;
+	MOUNTMGR_MOUNT_POINT MountPoints[1];
+} MOUNTMGR_MOUNT_POINTS, *PMOUNTMGR_MOUNT_POINTS;
+
+static NTSTATUS _app_getvolumemountpoints (HANDLE hdevice, PMOUNTMGR_MOUNT_POINTS* mountpoints)
+{
+	MOUNTMGR_MOUNT_POINT input = {0};
+	PMOUNTMGR_MOUNT_POINTS output;
+	DWORD bytes_returned;
+	ULONG capacity = 4096;
+
+	*mountpoints = NULL;
+
+	while (capacity <= (1024 * 1024))
+	{
+		output = _r_mem_allocate (capacity);
+
+		if (!output)
+			return STATUS_NO_MEMORY;
+
+		if (DeviceIoControl (hdevice, IOCTL_MOUNTMGR_QUERY_POINTS, &input, sizeof (input), output, capacity, &bytes_returned, NULL))
+		{
+			*mountpoints = output;
+			return STATUS_SUCCESS;
+		}
+
+		_r_mem_free (output);
+
+		if (GetLastError () != ERROR_INSUFFICIENT_BUFFER && GetLastError () != ERROR_MORE_DATA)
+			return STATUS_UNSUCCESSFUL;
+
+		capacity *= 2;
+	}
+
+	return STATUS_BUFFER_OVERFLOW;
+}
+
 STATIC_DATA config = {0};
 
 ULONG limits_arr[13] = {0};
@@ -239,7 +317,7 @@ NTSTATUS _app_flushvolumecache ()
 	if (!NT_SUCCESS (status))
 		return status;
 
-	status = _r_fs_getvolumemountpoints (hdevice, &object_mountpoints);
+	status = _app_getvolumemountpoints (hdevice, &object_mountpoints);
 
 	if (!NT_SUCCESS (status))
 		goto CleanupExit;
