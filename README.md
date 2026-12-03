@@ -1,3 +1,5 @@
+> **Unofficial derivative:** This repository is maintained by [ning9514](https://github.com/ning9514) and is based on the original [henrypp/memreduct](https://github.com/henrypp/memreduct) project by Henry++. It is not affiliated with or endorsed by the upstream author. See [UPSTREAM.md](UPSTREAM.md) for provenance, modification details, and licensing.
+
 <h1 align="center">Mem Reduct</h1>
 
 <p align="center">
@@ -33,6 +35,12 @@ To activate portable mode, create "memreduct.ini" in application folder, or move
 - Windows 7, 8, 8.1, 10, 11 32-bit/64-bit/ARM64
 - An SSE2-capable CPU
 - <s>KB2533623</s> KB3063858 update for Windows 7 was required [[x64](https://www.microsoft.com/en-us/download/details.aspx?id=47442) / [x32](https://www.microsoft.com/en-us/download/details.aspx?id=47409)]
+
+### Minimum automatic cleanup interval:
+The threshold-triggered automatic cleanup has a configurable minimum interval in **Settings > Memory cleanup > Min. threshold cleanup interval**.
+- Default: 30 seconds
+- Allowed range: 5–3600 seconds
+- The separate periodic "Clean every" option is unchanged.
 
 ### Donate:
 - [Bitcoin](https://www.blockchain.com/btc/address/1LrRTXPsvHcQWCNZotA9RcwjsGcRghG96c) (BTC)

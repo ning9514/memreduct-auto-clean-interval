@@ -1,3 +1,11 @@
+Derivative changes (4 December 2026)
+
+\- added a user-configurable minimum interval for threshold-triggered automatic cleanup (default 30 seconds, range 5–3600 seconds)
+
+\- backported the fix to the buildable upstream v3.5.2 stable source
+
+\- added English, Simplified Chinese, and Traditional Chinese UI text
+
 v3.5.2 (1 April 2025)
 - added modified file cache clean
 - fixed pagefile displays wrong information (issue #262)
