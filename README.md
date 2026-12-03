@@ -1,4 +1,5 @@
-> **Unofficial derivative:** This repository is maintained by [ning9514](https://github.com/ning9514) and is based on the original [henrypp/memreduct](https://github.com/henrypp/memreduct) project by Henry++. It is not affiliated with or endorsed by the upstream author. See [UPSTREAM.md](UPSTREAM.md) for provenance, modification details, and licensing.
+> **非官方衍生项目（Unofficial derivative）**：本项目由 [ning9514](https://github.com/ning9514) 维护，基于 Henry++ 的原始项目 [henrypp/memreduct](https://github.com/henrypp/memreduct)，与上游作者无隶属或背书关系。原始版权归 Henry++ 所有，本项目继续按 GPLv3 发布。来源和修改记录见 [UPSTREAM.md](UPSTREAM.md)。
+
 
 <h1 align="center">Mem Reduct</h1>
 
@@ -15,6 +16,15 @@
 <p align="center">
 	<img src="/images/memreduct.png?cachefix" />
 </p>
+
+### 项目简介
+
+本项目基于 Mem Reduct `v3.5.2` 稳定版，修复“内存持续高于阈值且无法有效压缩时，程序反复触发自动清理并造成系统卡顿”的问题。
+
+- 为阈值触发的自动清理增加可配置最短间隔，默认 30 秒，可调范围 5–3600 秒
+- 保留原有的按时间定期清理功能
+- 包含英文、简体中文和繁体中文界面文本
+- 保留上游版权、GPLv3 许可证和原始项目声明
 
 ### Description:
 Lightweight real-time memory management application to monitor
