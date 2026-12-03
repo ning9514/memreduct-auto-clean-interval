@@ -1,5 +1,4 @@
-> **非官方衍生项目（Unofficial derivative）**：本项目由 [ning9514](https://github.com/ning9514) 维护，基于 Henry++ 的原始项目 [henrypp/memreduct](https://github.com/henrypp/memreduct)，与上游作者无隶属或背书关系。原始版权归 Henry++ 所有，本项目继续按 GPLv3 发布。来源和修改记录见 [UPSTREAM.md](UPSTREAM.md)。
-
+> **非官方衍生版**：由 [ning9514](https://github.com/ning9514) 维护，基于 Henry++ 的 [Mem Reduct v3.5.2](https://github.com/henrypp/memreduct)，与上游作者无隶属关系。来源记录见 [UPSTREAM.md](UPSTREAM.md)。
 
 <h1 align="center">Mem Reduct</h1>
 
@@ -24,7 +23,6 @@
 - 为阈值触发的自动清理增加可配置最短间隔，默认 30 秒，可调范围 5–3600 秒
 - 保留原有的按时间定期清理功能
 - 包含英文、简体中文和繁体中文界面文本
-- 保留上游版权、GPLv3 许可证和原始项目声明
 
 ### Description:
 Lightweight real-time memory management application to monitor
@@ -52,20 +50,24 @@ The threshold-triggered automatic cleanup has a configurable minimum interval in
 - Allowed range: 5–3600 seconds
 - The separate periodic "Clean every" option is unchanged.
 
-### Donate:
+### 支持原项目作者：
+以下捐赠方式均来自原项目作者 Henry++，仅用于支持上游 Mem Reduct；与本衍生项目的维护者无关。
+
 - [Bitcoin](https://www.blockchain.com/btc/address/1LrRTXPsvHcQWCNZotA9RcwjsGcRghG96c) (BTC)
 - [Ethereum](https://www.blockchain.com/explorer/addresses/eth/0xe2C84A62eb2a4EF154b19bec0c1c106734B95960) (ETC)
 - [Paypal](https://paypal.me/henrypp) (USD)
 - [Yandex Money](https://yoomoney.ru/to/4100115776040583) (RUB)
 
-### GPG Signature:
-Binaries have GPG signature `memreduct.exe.sig` in application folder.
+### 上游发布签名：
+以下签名信息仅适用于上游官方发布的二进制文件，不适用于本仓库构建的衍生版本。
 
 - Public key: [pubkey.asc](https://raw.githubusercontent.com/henrypp/builder/master/pubkey.asc) ([pgpkeys.eu](https://pgpkeys.eu/pks/lookup?op=index&fingerprint=on&search=0x5635B5FD))
 - Key ID: 0x5635B5FD
 - Fingerprint: D985 2361 1524 AB29 BE73 30AC 2881 20A7 5635 B5FD
----
+
+### 上游项目信息：
 - Website: [github.com/henrypp](https://github.com/henrypp)
 - Support: sforce5@mail.ru
+
 ---
 (c) 2011-2025 Henry++
