@@ -48,6 +48,7 @@ IDS_CHECKUPDATES_CHK=Periodically check for updates (recommended)
 IDS_LANGUAGE_HINT=Select language:
 IDS_AUTOREDUCTENABLE_CHK=Clean when above: (%)
 IDS_AUTOREDUCTINTERVALENABLE_CHK=Clean every: (min.)
+IDS_AUTOREDUCTCOOLDOWN_HINT=Min. threshold cleanup interval: (sec.)
 IDS_HOTKEY_CLEAN_CHK=Clean memory:
 IDS_TRAYUSETRANSPARENCY_CHK=Use transparent background
 IDS_TRAYSHOWBORDER_CHK=Show border

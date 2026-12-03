@@ -1,3 +1,9 @@
+Derivative changes (3 December 2026)
+
+\- added a user-configurable minimum interval for threshold-triggered automatic cleanup (default 30 seconds, range 5–3600 seconds)
+
+\- preserved the upstream anti-loop guard while exposing it in the Memory cleanup settings page
+
 v3.5.2 (1 April 2025)
 
 \- added modified file cache clean

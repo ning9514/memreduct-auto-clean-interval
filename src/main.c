@@ -135,6 +135,11 @@ ULONG _app_getintervalvalue ()
 	return _r_calc_clamp (_r_config_getulong (L"AutoreductIntervalValue", DEFAULT_AUTOREDUCTINTERVAL_VAL, NULL), 1, 1440);
 }
 
+ULONG _app_getcooldownvalue ()
+{
+	return _r_calc_clamp (_r_config_getulong (L"AutoreductCooldownValue", DEFAULT_AUTOREDUCTCOOLDOWN_VAL, NULL), AUTOREDUCT_COOLDOWN_MIN, AUTOREDUCT_COOLDOWN_MAX);
+}
+
 ULONG _app_getdangervalue ()
 {
 	return _r_calc_clamp (_r_config_getulong (L"TrayLevelDanger", DEFAULT_DANGER_LEVEL, NULL), 0, 100);
@@ -680,7 +685,7 @@ VOID CALLBACK _app_timercallback (
 				// cooldown prevents cleaning loop when memory usage stays above the limit (issue #191)
 				timestamp = _r_unixtime_now () - _r_config_getlong64 (L"StatisticLastReduct", 0, NULL);
 
-				if (timestamp >= AUTOREDUCT_COOLDOWN)
+				if (timestamp >= _app_getcooldownvalue ())
 					is_clean = TRUE;
 			}
 		}
@@ -938,6 +943,8 @@ INT_PTR CALLBACK SettingsProc (
 						_r_ctrl_enable (hwnd, IDC_REGIONS, FALSE);
 						_r_ctrl_enable (hwnd, IDC_AUTOREDUCTENABLE_CHK, FALSE);
 						_r_ctrl_enable (hwnd, IDC_AUTOREDUCTINTERVALENABLE_CHK, FALSE);
+						_r_ctrl_enable (hwnd, IDC_AUTOREDUCTCOOLDOWN_HINT, FALSE);
+						_r_ctrl_enable (hwnd, IDC_AUTOREDUCTCOOLDOWNVALUE_CTRL, FALSE);
 						_r_ctrl_enable (hwnd, IDC_HOTKEY_CLEAN_CHK, FALSE);
 						_r_ctrl_enable (hwnd, IDC_HOTKEY_CLEAN, FALSE);
 					}
@@ -953,6 +960,10 @@ INT_PTR CALLBACK SettingsProc (
 					_r_updown_setrange (hwnd, IDC_AUTOREDUCTINTERVALVALUE, 1, 1440);
 
 					_r_updown_setvalue (hwnd, IDC_AUTOREDUCTINTERVALVALUE, _app_getintervalvalue ());
+
+					_r_updown_setrange (hwnd, IDC_AUTOREDUCTCOOLDOWNVALUE, AUTOREDUCT_COOLDOWN_MIN, AUTOREDUCT_COOLDOWN_MAX);
+
+					_r_updown_setvalue (hwnd, IDC_AUTOREDUCTCOOLDOWNVALUE, _app_getcooldownvalue ());
 
 					_r_button_setcheck (hwnd, IDC_HOTKEY_CLEAN_CHK, _r_config_getboolean (L"HotkeyCleanEnable", FALSE, NULL));
 
@@ -1063,6 +1074,7 @@ INT_PTR CALLBACK SettingsProc (
 				{
 					_r_ctrl_setstring (hwnd, IDC_AUTOREDUCTENABLE_CHK, _r_locale_getstring (IDS_AUTOREDUCTENABLE_CHK));
 					_r_ctrl_setstring (hwnd, IDC_AUTOREDUCTINTERVALENABLE_CHK, _r_locale_getstring (IDS_AUTOREDUCTINTERVALENABLE_CHK));
+					_r_ctrl_setstring (hwnd, IDC_AUTOREDUCTCOOLDOWN_HINT, _r_locale_getstring (IDS_AUTOREDUCTCOOLDOWN_HINT));
 					_r_ctrl_setstring (hwnd, IDC_HOTKEY_CLEAN_CHK, _r_locale_getstring (IDS_HOTKEY_CLEAN_CHK));
 
 					break;
@@ -1390,6 +1402,20 @@ INT_PTR CALLBACK SettingsProc (
 					break;
 				}
 
+				case IDC_AUTOREDUCTCOOLDOWNVALUE_CTRL:
+				{
+					LONG value;
+
+					if (notify_code == EN_CHANGE)
+					{
+						value = _r_updown_getvalue (hwnd, IDC_AUTOREDUCTCOOLDOWNVALUE);
+
+						_r_config_setlong (L"AutoreductCooldownValue", value, NULL);
+					}
+
+					break;
+				}
+
 				case IDC_TRAYLEVELWARNING_CTRL:
 				case IDC_TRAYLEVELDANGER_CTRL:
 				{
@@ -1502,6 +1528,11 @@ INT_PTR CALLBACK SettingsProc (
 					BOOLEAN is_enabled = _r_ctrl_isenabled (hwnd, ctrl_id);
 
 					hbuddy = _r_updown_getbuddy (hwnd, IDC_AUTOREDUCTVALUE);
+
+					if (hbuddy)
+						_r_ctrl_enable (hbuddy, 0, is_enabled);
+
+					hbuddy = _r_updown_getbuddy (hwnd, IDC_AUTOREDUCTCOOLDOWNVALUE);
 
 					if (hbuddy)
 						_r_ctrl_enable (hbuddy, 0, is_enabled);
